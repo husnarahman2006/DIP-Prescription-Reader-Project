@@ -1,0 +1,48 @@
+=== PART A: Restoration quality (synthetic shadow + noise) ===
+Photo        MSE before  MSE after   PSNR before  PSNR after  SSIM before  SSIM after
+p01_clean       14777.2      251.9        6.43       24.12        0.411       0.672
+p02_clean       14116.5      216.2        6.63       24.78        0.435       0.710
+p03_clean       15033.9      246.1        6.36       24.22        0.431       0.677
+p04_clean       14150.6      236.4        6.62       24.39        0.421       0.683
+p05_clean       20544.0      370.1        5.00       22.45        0.366       0.602
+p06_clean       19035.9      332.2        5.34       22.92        0.381       0.644
+AVERAGE                                   6.07       23.81        0.407       0.665
+(Check: our PSNR 24.1180 dB, scikit-image PSNR 24.1180 dB)
+
+=== PART C1: Median kernel size vs PSNR / SSIM (average of clean photos) ===
+median 1x1:  PSNR  15.74 dB   SSIM 0.328
+median 3x3:  PSNR  23.81 dB   SSIM 0.665
+median 5x5:  PSNR  26.65 dB   SSIM 0.804
+median 7x7:  PSNR  25.15 dB   SSIM 0.838
+median 9x9:  PSNR  23.68 dB   SSIM 0.842
+
+=== PART B: Binarization F-measure on DIBCO (ground truth) ===
+Image   Niblack F   Sauvola F   Sauvola P   Sauvola R
+10          76.12       83.61       73.76       96.50
+1           47.08       90.13       84.37       96.75
+2           20.07       86.14       85.79       86.49
+3           44.77       82.06       69.67       99.82
+4           39.83       92.11       92.93       91.30
+5           53.79       88.64       79.65       99.92
+6           45.72       87.73       80.74       96.05
+7           68.80       81.93       99.67       69.55
+8           61.20       65.60       94.97       50.10
+9           74.65       90.47       90.88       90.07
+AVERAGE     53.20       84.84
+
+=== PART C2: Sauvola k and window size vs F-measure (DIBCO average) ===
+k = 0.05  (window 41):  F = 70.56
+k =  0.1  (window 41):  F = 79.27
+k =  0.2  (window 41):  F = 84.84
+k =  0.3  (window 41):  F = 81.91
+k =  0.4  (window 41):  F = 78.24
+k =  0.5  (window 41):  F = 75.17
+window =  15 (k 0.2):    F = 79.69
+window =  25 (k 0.2):    F = 83.90
+window =  41 (k 0.2):    F = 84.84
+window =  61 (k 0.2):    F = 83.80
+window =  81 (k 0.2):    F = 83.00
+Best k = 0.2,  best window = 41
+
+=== PART D: Speed, our Sauvola vs scikit-image ===
+Image size (1067, 1510):  ours 141.7 ms,  scikit-image 292.4 ms
